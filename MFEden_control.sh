@@ -6,14 +6,14 @@ conda activate ViennaRNA
 
 ## MFEden calculations ##
 # Generation of control files for MFEden calculations
-# To calculate the mean MFEden of sequences with a given GC%, MFE of shuffled RNA sequences for sequence lengths ranging from 50nt to 600nt (in 50nt intervals) and GC% of 20%, 30%, 40%, 50%, 60%, 70% and 80% is calculated
+# To calculate the mean MFEden of sequences with a given GC%, MFE of shuffled RNA sequences for sequence lengths ranging from 50nt to 1000nt (in 50nt intervals) and GC% of 20%, 30%, 40%, 50%, 60%, 70% and 80% is calculated
 
 
 # Part 1: Generate shuffled control RNAs of given GC% and calculate MFE
 for gc in 20 30 40 50 60 70 80; do
     echo "Running for GC content: $gc%"
 
-    output_file="MFE_control_gc_CAVtest_${gc}.tab"
+    output_file="MFE_control_gc_CAV_${gc}.tab"
     echo -ne "Length" > $output_file
     for i in $(seq 1 100); do echo -ne "\t$i" >> $output_file; done
     echo "" >> $output_file
@@ -85,7 +85,7 @@ generate_shuffled_sequence() {
     echo "$sequence" | fold -w1 | shuf | tr -d '\n'
 }
 
-output_file="MFE_ref_CAVtest.tab"
+output_file="MFE_ref_CAV.tab"
 echo -ne "Length" > $output_file
 for i in $(seq 1 100); do echo -ne "\tMFE_$i" >> $output_file; done
 echo -e "\tMean" >> $output_file
@@ -117,9 +117,9 @@ for gc in 20 30 40 50 60 70 80; do
     echo "Calculating MFEden for GC content: $gc%"
 
     # Define the MFE control file and the MFE ref file
-    control_file="MFE_control_gc_CAVtest_${gc}.tab"
-    ref_file="MFE_ref_CAVtest.tab"
-    output_file="MFEden_gc_CAVtest_${gc}.tab"
+    control_file="MFE_control_gc_CAV_${gc}.tab"
+    ref_file="MFE_ref_CAV.tab"
+    output_file="MFEden_gc_CAV_${gc}.tab"
 
     # Extract mean MFE from the reference file
     declare -A mean_mfe_ref
