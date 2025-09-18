@@ -1,7 +1,7 @@
 # RNA stability prediction pipeline
 
 ## Description
-To predict the stability of enhancer RNAs (eRNAs), and infer the impact of disease-associated mutations within eRNAs on stability, I propose a model for predicting expected minimum free energy density (MFEden) based on RNA GC-content. This model enables the prediction of whether an RNA is more or less stable than expected based on GC content. 
+To predict the stability of enhancer RNAs (eRNAs), and infer the impact of disease-associated mutations within eRNAs on stability, I propose a model for predicting expected minimum free energy density (MFEden) based on RNA GC-content. This model enables the prediction of whether an RNA is more or less stable than expected based on GC content. For example usage of this model, please see our recent [pre-print](https://doi.org/10.1101/2025.09.09.675029).
 
 ## Packages and installation
 - [ViennaRNA](https://www.tbi.univie.ac.at/RNA/) – for RNA structure prediction (`RNAfold` version 2.7).
